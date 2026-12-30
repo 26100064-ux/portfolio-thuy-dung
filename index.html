@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nguyễn Thị Thùy Dung | My Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e9a9c2;
+    --dark-pink: #c77f9e;
+    --light-pink: #fff0f5;
+    --white: #fffdfd;
+    --text: #604b56;
+    --green: #829b8d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fff9fb;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 3px 20px #d99ab51c;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--dark-pink);
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.menu a {
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.menu a:hover { color: var(--dark-pink); }
+
+.music-btn {
+    border: none;
+    background: var(--light-pink);
+    color: var(--dark-pink);
+    padding: 10px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+section {
+    padding: 100px 9%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background:
+      radial-gradient(circle at 10% 20%, #ffe2ed 0, transparent 30%),
+      radial-gradient(circle at 90% 80%, #f9dbe8 0, transparent 30%),
+      #fff9fb;
+    padding-top: 120px;
+}
+
+.hero-text { flex: 1; }
+
+.hello {
+    color: var(--dark-pink);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 68px);
+    line-height: 1.25;
+    color: #795366;
+    margin: 20px 0;
+}
+
+.hero h1 span { color: var(--dark-pink); }
+
+.hero p {
+    line-height: 2;
+    font-size: 16px;
+    max-width: 550px;
+}
+
+
+/* KHUNG ẢNH POLAROID PINK PASTEL */
+.hero-image {
+    width: 340px;
+    height: 430px;
+    object-fit: cover;
+    padding: 12px 12px 55px;
+    background: #fffdfd;
+
+    border: 2px solid #f5dce6;
+    border-radius: 5px;
+
+    box-shadow:
+        0 12px 30px rgba(199, 127, 158, 0.20),
+        0 3px 8px rgba(0, 0, 0, 0.06);
+
+    transform: rotate(3deg);
+    animation: polaroidFloat 4s ease-in-out infinite;
+
+    transition: all 0.4s ease;
+}
+
+/* HIỆU ỨNG ẢNH BAY NHẸ */
+@keyframes polaroidFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(3deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(-2deg);
+    }
+}
+
+/* KHI DI CHUỘT VÀO ẢNH */
+.hero-image:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 0 20px 40px rgba(199, 127, 158, 0.30);
+}
+
+/* TƯƠNG THÍCH ĐIỆN THOẠI */
+@media(max-width: 800px) {
+    .hero-image {
+        width: 260px;
+        height: 340px;
+        padding: 10px 10px 45px;
+    }
+}
+
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 14px 28px;
+    background: var(--dark-pink);
+    color: white;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: .3s;
+    box-shadow: 0 5px 20px #d99ab544;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    background: #ae6687;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title small {
+    color: var(--dark-pink);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    margin-top: 12px;
+    color: #795366;
+}
+
+.about {
+    background: white;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-decoration {
+    background: linear-gradient(135deg, #ffe2ed, #fff6f9);
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    font-size: 75px;
+}
+
+.about-decoration p {
+    font-size: 15px;
+    line-height: 2;
+    margin-top: 20px;
+}
+
+.info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.info-item {
+    background: #fff5f8;
+    border-radius: 15px;
+    padding: 18px;
+    border-left: 4px solid var(--pink);
+}
+
+.info-item small {
+    display: block;
+    color: var(--dark-pink);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.info-item strong { font-size: 14px; }
+
+.about-note {
+    margin-top: 25px;
+    line-height: 2;
+}
+
+.projects {
+    background: #fff6f9;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    padding: 28px;
+    border-radius: 20px;
+    border: 1px solid #f7dce7;
+    transition: .4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px #d99ab533;
+}
+
+.project-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #e9b2c8;
+    font-weight: bold;
+}
+
+.project-card h3 {
+    margin: 12px 0;
+    font-size: 18px;
+    color: #795366;
+}
+
+.project-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    min-height: 55px;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: var(--light-pink);
+    color: var(--dark-pink);
+    font-weight: bold;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.project-link:hover {
+    background: var(--dark-pink);
+    color: white;
+}
+
+.skills {
+    background: white;
+}
+
+.skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill {
+    padding: 28px 20px;
+    text-align: center;
+    border-radius: 20px;
+    background: #fff5f8;
+    transition: .3s;
+}
+
+.skill:hover { transform: scale(1.04); }
+
+.skill .emoji { font-size: 35px; }
+
+.skill h3 {
+    margin: 15px 0 8px;
+    color: #795366;
+}
+
+.skill p { font-size: 13px; line-height: 1.8; }
+
+.summary {
+    background: linear-gradient(135deg, #f8dce8, #fff0f5);
+    text-align: center;
+}
+
+.summary-content {
+    max-width: 750px;
+    margin: auto;
+    background: rgba(255,255,255,.7);
+    padding: 40px;
+    border-radius: 25px;
+    line-height: 2;
+}
+
+.summary-content p { margin: 15px 0; }
+
+footer {
+    background: #C77F9E;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    line-height: 2;
+}
+
+footer strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.top-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    background: var(--dark-pink);
+    color: white;
+    padding: 13px 16px;
+    border-radius: 50%;
+    z-index: 500;
+    box-shadow: 0 4px 15px #0002;
+}
+
+.petal {
+    position: fixed;
+    top: -20px;
+    z-index: 999;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    nav { padding: 12px 4%; }
+    .menu { gap: 10px; }
+    .menu a { font-size: 10px; }
+    .logo { font-size: 17px; }
+    .hero { flex-direction: column-reverse; text-align: center; }
+    .hero p { margin: auto; }
+    .hero-image { width: 240px; height: 300px; }
+    .about-content { grid-template-columns: 1fr; }
+    .project-grid { grid-template-columns: 1fr; }
+    .skill-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 6%; }
+    .info { grid-template-columns: 1fr; }
+    .section-title h2 { font-size: 30px; }
+}
+
+/* PHẦN MỤC TIÊU VÀ QUÁ TRÌNH THỰC HIỆN */
+.project-detail {
+    margin-top: 18px;
+    padding: 16px;
+    background: #fff7fa;
+    border-radius: 14px;
+    border-left: 4px solid #e9a9c2;
+}
+
+.project-detail h4 {
+    color: #c77f9e;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.project-detail p {
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: auto;
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card .project-link {
+    align-self: flex-start;
+    margin-top: auto;
+    margin-top: 18px;
+}
+
+.project-card:hover .project-detail {
+    background: #fff0f5;
+    transition: 0.3s;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Dung's Portfolio ♡</div>
+
+    <div class="menu">
+        <a href="#home">TRANG CHỦ</a>
+        <a href="#about">GIỚI THIỆU</a>
+        <a href="#projects">DỰ ÁN</a>
+        <a href="#skills">KỸ NĂNG</a>
+        <a href="#summary">TỔNG KẾT</a>
+  
+   
+        </button>
+    </div>
+</nav>
+
+
+
+<!-- TRANG CHỦ -->
+<section class="hero" id="home">
+    <div class="hero-text reveal">
+        <div class="hello">HELLO, WELCOME TO MY WORLD ♡</div>
+
+        <h1>
+            Xin chào!<br>
+            Mình là <span>Thùy Dung</span>
+        </h1>
+
+        <p>
+            Chào mừng bạn đến với không gian Portfolio cá nhân của mình.
+            Đây là nơi lưu giữ hành trình học tập, những sản phẩm sáng tạo
+            và những trải nghiệm đáng nhớ của mình trong khóa học.
+        </p>
+
+        <a href="#about" class="btn">Khám phá Portfolio ♡</a>
+    </div>
+
+    <!-- ẢNH CÁ NHÂN: đặt file anh-ca-nhan.jpg cạnh file Python -->
+    <img class="hero-image"
+         src="anh-ca-nhan.jpg"
+         alt="Ảnh chân dung Nguyễn Thị Thùy Dung"
+         onerror="this.style.background='#f9dce8';this.alt='Hãy thêm ảnh-ca-nhan.jpg vào thư mục website';">
+</section>
+
+<!-- GIỚI THIỆU -->
+<section class="about" id="about">
+    <div class="section-title reveal">
+        <small>ABOUT ME</small>
+        <h2>Đôi nét về bản thân ♡</h2>
+    </div>
+
+    <div class="about-content">
+        <div class="about-decoration reveal">
+            🌷
+            <p>
+                "Mỗi ngày là một cơ hội để học hỏi,
+                trưởng thành và trở thành phiên bản
+                tốt hơn của chính mình."
+            </p>
+        </div>
+
+        <div class="reveal">
+            <div class="info">
+                <div class="info-item">
+                    <small>HỌ VÀ TÊN</small>
+                    <strong>Nguyễn Thị Thùy Dung</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>NGÀNH HỌC</small>
+                    <strong>Y Khoa</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>TRƯỜNG</small>
+                    <strong>Đại học Y Dược - ĐHQGHN</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>MÃ SINH VIÊN </small>
+                    <strong>26100064</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>LỚP</small>
+                    <strong>QHY4</strong>
+                </div>
+
+                <div class="info-item">
+                    <small>LĨNH VỰC QUAN TÂM</small>
+                    <strong>Y học & Công nghệ</strong>
+                </div>
+            </div>
+
+            <p class="about-note">
+                Mình là Nguyễn Thị Thùy Dung, hiện đang theo học ngành
+                Y khoa tại Trường Đại học Y Dược - Đại học Quốc gia Hà Nội.
+                Mình luôn mong muốn tích lũy kiến thức chuyên môn, phát triển
+                kỹ năng công nghệ và hoàn thiện bản thân qua từng trải nghiệm.
+
+                <br><br>
+
+                Mình tin rằng sự kiên trì, tinh thần học hỏi và trách nhiệm
+                là những yếu tố quan trọng trên hành trình trở thành một
+                người bác sĩ trong tương lai.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- DỰ ÁN -->
+<section class="projects" id="projects">
+    <div class="section-title reveal">
+        <small>MY LEARNING JOURNEY</small>
+        <h2>Các dự án học tập</h2>
+        <p style="margin-top:12px">
+            Những sản phẩm và bài tập mình đã thực hiện trong học phần
+        </p>
+    </div>
+
+ 
+<div class="project-grid">
+
+    <!-- BÀI TẬP 1 -->
+    <div class="project-card reveal">
+        <div class="project-number">01</div>
+        <h3>Máy tính và các thiết bị ngoại vi</h3>
+
+        <p>
+            Tìm hiểu cấu tạo máy tính, chức năng của các
+            thiết bị phần cứng và vai trò của chúng trong
+            hoạt động của hệ thống máy tính.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Hiểu được các thành phần cơ bản của máy tính,
+                phân biệt các thiết bị ngoại vi và nắm được
+                chức năng của từng bộ phận. Rèn luyện khả năng
+                tìm kiếm, tổng hợp và trình bày kiến thức công nghệ.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Tìm kiếm tài liệu về cấu tạo máy tính và các
+                thiết bị ngoại vi; chọn lọc thông tin từ những
+                nguồn phù hợp; tổng hợp kiến thức, xây dựng nội
+                dung và hoàn thiện bài trình bày.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+
+    <!-- BÀI TẬP 2 -->
+    <div class="project-card reveal">
+        <div class="project-number">02</div>
+        <h3>Khai thác dữ liệu và thông tin</h3>
+
+        <p>
+            Thực hành tìm kiếm, khai thác và đánh giá
+            thông tin học thuật trên môi trường số.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Biết cách tìm kiếm thông tin bằng các công cụ
+                và toán tử tìm kiếm nâng cao; đánh giá độ tin cậy,
+                tính chính xác và giá trị của nguồn thông tin
+                phục vụ học tập và nghiên cứu.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Xác định chủ đề cần tìm kiếm; lựa chọn từ khóa
+                phù hợp; sử dụng các công cụ tìm kiếm nâng cao;
+                thu thập và đối chiếu tài liệu; đánh giá nguồn
+                tin và tổng hợp kết quả thành sản phẩm hoàn chỉnh.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+
+    <!-- BÀI TẬP 3 -->
+    <div class="project-card reveal">
+        <div class="project-number">03</div>
+        <h3>Tổng quan về trí tuệ nhân tạo</h3>
+
+        <p>
+            Tìm hiểu về AI và thực hành sử dụng Prompt
+            hiệu quả để hỗ trợ các hoạt động học tập.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Hiểu những khái niệm cơ bản về trí tuệ nhân tạo,
+                nhận biết khả năng ứng dụng của AI trong học tập
+                và nghiên cứu; biết cách xây dựng Prompt rõ ràng,
+                phù hợp với mục đích sử dụng.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Tìm hiểu kiến thức tổng quan về AI; lựa chọn
+                công cụ AI phù hợp; xây dựng và thử nghiệm các
+                Prompt; điều chỉnh yêu cầu để cải thiện kết quả;
+                đánh giá và hoàn thiện sản phẩm.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+
+    <!-- BÀI TẬP 4 -->
+    <div class="project-card reveal">
+        <div class="project-number">04</div>
+        <h3>Giao tiếp và hợp tác trong môi trường số</h3>
+
+        <p>
+            Tìm hiểu và sử dụng các công cụ trực tuyến
+            để giao tiếp, phối hợp và quản lý công việc nhóm.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Biết cách sử dụng công cụ hợp tác trực tuyến
+                để trao đổi thông tin, phân chia nhiệm vụ,
+                theo dõi tiến độ và phối hợp hiệu quả trong
+                quá trình thực hiện dự án nhóm.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Tìm hiểu các công cụ hỗ trợ làm việc nhóm;
+                lựa chọn công cụ phù hợp; thiết lập không gian
+                làm việc chung; phân công nhiệm vụ, trao đổi
+                và cập nhật tiến độ; tổng hợp kết quả thực hiện.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+
+    <!-- BÀI TẬP 5 -->
+    <div class="project-card reveal">
+        <div class="project-number">05</div>
+        <h3>Sáng tạo nội dung số</h3>
+
+        <p>
+            Ứng dụng các công cụ AI để hỗ trợ sáng tạo
+            và hoàn thiện sản phẩm nội dung số.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Biết cách khai thác công cụ AI trong quá trình
+                sáng tạo nội dung; phát triển khả năng xây dựng
+                ý tưởng, thiết kế và trình bày sản phẩm số
+                phù hợp với mục đích truyền tải thông tin.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Xác định chủ đề và đối tượng hướng đến;
+                lên ý tưởng nội dung; lựa chọn công cụ AI;
+                tạo và chỉnh sửa hình ảnh, video hoặc bài viết;
+                kiểm tra chất lượng và hoàn thiện sản phẩm.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+
+    <!-- BÀI TẬP 6 -->
+    <div class="project-card reveal">
+        <div class="project-number">06</div>
+        <h3>An toàn và liêm chính học thuật</h3>
+
+        <p>
+            Tìm hiểu nguyên tắc sử dụng AI có trách nhiệm,
+            bảo vệ dữ liệu cá nhân và đảm bảo liêm chính học thuật.
+        </p>
+
+        <div class="project-detail">
+            <h4>🎯 Mục tiêu bài tập</h4>
+            <p>
+                Nhận thức được tầm quan trọng của việc bảo mật
+                thông tin, tôn trọng bản quyền và liêm chính
+                học thuật; biết sử dụng AI một cách minh bạch,
+                có trách nhiệm trong học tập và nghiên cứu.
+            </p>
+
+            <h4>📝 Tóm tắt quá trình thực hiện</h4>
+            <p>
+                Tìm hiểu các nguyên tắc an toàn thông tin và
+                liêm chính học thuật; nghiên cứu những tình huống
+                sử dụng AI; phân tích các rủi ro và đề xuất
+                cách sử dụng công nghệ có trách nhiệm.
+            </p>
+        </div>
+
+        <a href="https://drive.google.com/"
+           target="_blank" class="project-link">
+           Xem sản phẩm ↗
+        </a>
+    </div>
+
+</div>
+
+
+    </div>
+</section>
+
+<!-- KỸ NĂNG -->
+<section class="skills" id="skills">
+    <div class="section-title reveal">
+        <small>MY SKILLS</small>
+        <h2>Những kỹ năng đã tích lũy</h2>
+    </div>
+
+    <div class="skill-grid">
+
+        <div class="skill reveal">
+            <div class="emoji">💻</div>
+            <h3>Kỹ năng công nghệ</h3>
+            <p>
+                Sử dụng các công cụ số, tìm kiếm thông tin
+                và khai thác tài nguyên trực tuyến.
+            </p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="emoji">🤖</div>
+            <h3>Ứng dụng AI</h3>
+            <p>
+                Biết cách sử dụng Prompt và công cụ AI
+                để hỗ trợ học tập, sáng tạo nội dung.
+            </p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="emoji">📚</div>
+            <h3>Học tập chủ động</h3>
+            <p>
+                Tìm kiếm, chọn lọc, đánh giá nguồn tin
+                và phát triển tư duy học thuật.
+            </p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="emoji">🤝</div>
+            <h3>Làm việc nhóm</h3>
+            <p>
+                Giao tiếp, phối hợp và quản lý công việc
+                trong các dự án học tập.
+            </p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="emoji">🎨</div>
+            <h3>Sáng tạo</h3>
+            <p>
+                Thiết kế và trình bày nội dung số
+                một cách trực quan, hấp dẫn.
+            </p>
+        </div>
+
+        <div class="skill reveal">
+            <div class="emoji">🌸</div>
+            <h3>Trách nhiệm</h3>
+            <p>
+                Tôn trọng bản quyền, bảo mật thông tin
+                và thực hiện liêm chính học thuật.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TỔNG KẾT -->
+<section class="summary" id="summary">
+    <div class="section-title reveal">
+        <small>MY REFLECTION</small>
+        <h2>Nhìn lại hành trình học tập ♡</h2>
+    </div>
+
+    <div class="summary-content reveal">
+        <h3>🌷 Một hành trình nhỏ, nhiều giá trị lớn</h3>
+
+        <p>
+            Qua học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo,
+            mình có cơ hội tiếp cận nhiều kiến thức và công cụ công nghệ
+            hữu ích cho học tập cũng như cuộc sống.
+        </p>
+
+        <p>
+            Mình đã hiểu rõ hơn về cách tìm kiếm và đánh giá thông tin,
+            ứng dụng AI, sáng tạo nội dung số, hợp tác trực tuyến
+            và sử dụng công nghệ một cách có trách nhiệm.
+        </p>
+
+        <p>
+            Quá trình thực hiện các bài tập giúp mình rèn luyện
+            khả năng tự học, tư duy sáng tạo, kỹ năng tổ chức công việc
+            và cách trình bày sản phẩm một cách khoa học.
+        </p>
+
+        <p>
+            Đây không chỉ là một bài tập tổng kết học phần mà còn là
+            dấu mốc ghi lại sự trưởng thành của mình trên hành trình
+            học tập và phát triển bản thân.
+        </p>
+
+        <h3 style="color:#c77f9e;margin-top:25px">
+            Cảm ơn bạn đã ghé thăm Portfolio của mình! ♡
+        </h3>
+    </div>
+</section>
+
+<footer>
+    <strong>Nguyễn Thị Thùy Dung ♡</strong>
+    <p>Medical Student | University of Medicine and Pharmacy, VNU</p>
+    <p>QH.2026.Y - QHY4</p>
+    <p>© 2026 My Personal Portfolio</p>
+</footer>
+
+<a href="#home" class="top-btn">↑</a>
+
+<script>
+// HIỆU ỨNG HIỆN NỘI DUNG KHI CUỘN
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, {threshold: 0.12});
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+
+
+// HOA RƠI
+function createPetal() {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.innerHTML = ['🌸', '♡', '🌷', '✿'][Math.floor(Math.random()*4)];
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.fontSize = (12 + Math.random()*16) + 'px';
+    petal.style.animationDuration = (5 + Math.random()*6) + 's';
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 11000);
+}
+
+setInterval(createPetal, 700);
+</script>
+
+</body>
+</html>
